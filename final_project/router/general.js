@@ -14,14 +14,8 @@ public_users.post("/register", (req,res) => {
   return res.status(200).json({message: "User successfully registered. Now you can login"});
 });
 
-// Retourne le livre correspondant à l'ISBN
-public_users.get('/isbn/:isbn', function (req, res) {
-  const book = books[req.params.isbn];
-  if (book) {
-    return res.status(200).json(book);
-  }
-  return res.status(404).json({ message: "Book not found" });
-});
+// Retourne tous les livres
+public_users.get('/', (req, res) => res.status(200).send(JSON.stringify(books, null, 4)));
 
 // Get book details based on ISBN
 public_users.get('/isbn/:isbn',function (req, res) {
