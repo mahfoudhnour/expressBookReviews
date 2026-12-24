@@ -10,10 +10,13 @@ public_users.post("/register", (req,res) => {
   return res.status(300).json({message: "Yet to be implemented"});
 });
 
-// Get the book list available in the shop
-// Retourne tous les livres
-public_users.get('/', function (req, res) {
-  return res.status(200).send(JSON.stringify(books, null, 4));
+// Retourne le livre correspondant à l'ISBN
+public_users.get('/isbn/:isbn', function (req, res) {
+  const book = books[req.params.isbn];
+  if (book) {
+    return res.status(200).json(book);
+  }
+  return res.status(404).json({ message: "Book not found" });
 });
 
 // Get book details based on ISBN
