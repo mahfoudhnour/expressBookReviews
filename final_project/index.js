@@ -12,6 +12,9 @@ app.use("/customer",session({secret:"fingerprint_customer",resave: true, saveUni
 
 app.use("/customer/auth/*", function auth(req,res,next){
 //Write the authenication mechanism here
+const token = req.session.authorization?.accessToken;
+if (!token) return res.status(403).json({message: "User not logged in"});
+jwt.verify(token, "access", (err, user) => err ? res.status(403).json({message: "User not authenticated"}) : (req.user = user, next()));
 });
  
 const PORT =5000;
